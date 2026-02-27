@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockPaperScissorsGame</title>
+    <link rel="stylesheet" href="c.css">
+</head>
+<body>
+     <div id="p"><br><br><br><br><br><br>
+    <h1>Rock Paper Scissors</h1>
+    <!-- <h1>ℝ𝕠𝕔𝕜 ℙ𝕒𝕡𝕖𝕣 𝕊𝕔𝕚𝕤𝕤𝕠𝕣𝕤</h1> -->
+    <br>
+    <h2>Make a choice Man!!</h2>
+    <!-- <h2>𝑺𝒆𝒍𝒆𝒄𝒕 𝒀𝒐𝒖𝒓 𝑪𝒉𝒐𝒊𝒄𝒆 </h2><br> -->
+   <!-- <h2>𝒮𝑒𝓁𝑒𝒸𝓉 𝒴𝑜𝓊𝓇 𝒞𝒽𝑜𝒾𝒸𝑒 ✊🤚✌</h2> -->
+    <br>
+    <button onclick="play('rock')">✊</button>
+    <button onclick="play('paper')">🤚</button>
+    <button onclick="play('scissor')">✌</button>
+    </div>
+    <div id="res">
+        <h3 id="result"></h3>
+       <h3 id="score"></h3>
+    </div>
+    
+    
+    <script>
+        //let cchoice=0
+        let userScore=0
+        let computerScore=0
+        function play(userChoice){
+            let choices=['rock','paper','scissor']
+            let cchoice=choices[Math.floor(Math.random()*3)]
+            let resultText="";
+        if(userChoice===cchoice){
+            resultText="Draw"
+        }
+        else if((userChoice === 'rock' && cchoice === 'scissor') || (userChoice === 'paper' && cchoice === 'rock') || (userChoice === 'scissor' && cchoice === 'paper')){
+            resultText="You Won😎"
+            userScore++;
+        }
+        else{
+            resultText="You lose😏"
+            computerScore++;
+        }
+        document.getElementById('result').innerText=resultText
+        document.getElementById('score').innerText=`Your Score ${userScore} computerScore ${computerScore}`
+    }
+    </script>
+</body>
+</html>
